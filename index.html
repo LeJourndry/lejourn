@@ -47,8 +47,9 @@
   /* motion */
   --ease:cubic-bezier(.2,.7,.2,1); --t-fast:180ms; --t-reveal:320ms;
   --wrap:1080px;
-  /* a tiny film grain on every background surface */
-  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.07'/%3E%3C/svg%3E");
+  /* film grain: dark specks for light surfaces, light specks for dark ones */
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .88 -.48'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --grain-inv:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .88 -.48'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -62,7 +63,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 a,button,[data-lb]{cursor:pointer}
 ::selection{background:var(--accent-soft);color:var(--heading-deep)}
 :focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:var(--r-sm)}
-.cs-rail,.cs-hero,.band.dark,.story-gate,.tour,footer,.lb,.wcard{--focus:#ffffff}
+.cs-rail,.cs-hero,.band.dark,.story-gate,.tour,footer,.lb{--focus:#ffffff}
 .skip{position:absolute;left:-999px;top:var(--s2);background:var(--heading-deep);color:#fff;padding:var(--s2) var(--s4);border-radius:var(--r-sm);z-index:999}
 .skip:focus{left:var(--s3)}
 .wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--s5)}
@@ -121,39 +122,50 @@ a,button,[data-lb]{cursor:pointer}
 @keyframes blink{0%,80%,100%{opacity:.25}40%{opacity:1}}
 
 /* ---------- home: hero ---------- */
-.hero{padding:calc(64px + var(--s10)) 0 var(--s7)}
+.hero{padding:calc(64px + var(--s9)) 0 var(--s6)}
 .hero h1{font-family:var(--font-display);font-weight:600;font-size:clamp(2.875rem,6.6vw,5.5rem);line-height:1;letter-spacing:-.025em;color:var(--heading);max-width:15ch}
 .todo{border:1.5px dashed #b07d00!important;background:#fff8e6!important;color:#6b4c00!important}
 .todo-tag{font-size:var(--fs-xs);font-weight:700;color:#6b4c00}
 
-/* ---------- home: work cards ---------- */
-.intro-line{display:flex;align-items:center;gap:var(--s3);margin:var(--s6) 0 var(--s4);flex-wrap:wrap}
-.cards{display:grid;grid-template-columns:1fr 1fr;gap:var(--s5)}
-.wcard{position:relative;display:flex;flex-direction:column;border-radius:var(--r-lg);overflow:hidden;color:#fff;text-decoration:none;box-shadow:var(--shadow-float);transition:transform var(--t-fast) var(--ease);isolation:isolate}
-.wcard:hover{transform:translateY(-3px)}
-.wcard:active{transform:translateY(-1px)}
-.wcard.full{grid-column:1/-1;display:grid;grid-template-columns:minmax(300px,.9fr) 1.25fr;align-items:stretch}
-.wcard .body{padding:var(--s6);display:flex;flex-direction:column;gap:var(--s3);justify-content:center}
-.wcard h3{font-family:var(--font-display);font-weight:600;font-size:var(--fs-2xl);line-height:1.15;letter-spacing:-.01em}
-.wcard.full h3{font-size:clamp(1.75rem,2.8vw,2.25rem)}
-.wcard .by{font-size:var(--fs-sm);line-height:1.45;color:#fff;max-width:44ch}
-.wout{display:flex;flex-wrap:wrap;gap:var(--s4) var(--s5);margin-top:var(--s2)}
-.wout div{min-width:92px}
-.wout .v{font-family:var(--font-display);font-weight:600;font-size:var(--fs-2xl);line-height:1}
-.wout .l{font-size:var(--fs-xs);line-height:1.4;color:#fff;margin-top:var(--s1);max-width:16ch}
-.wcard .shot{position:relative;overflow:hidden;min-height:260px}
-.wcard.full .shot{padding:var(--s6) 0 0 var(--s6)}
-.wcard.full .shot img{width:100%;height:100%;object-fit:cover;object-position:left top;border-radius:var(--r-md) 0 0 0}
-.wcard:not(.full) .shot{padding:var(--s5) var(--s5) 0;height:290px}
-.wcard:not(.full) .shot img{width:100%;height:100%;object-fit:cover;object-position:center top;border-radius:var(--r-md) var(--r-md) 0 0}
-.wcard .cta{font-size:var(--fs-sm);font-weight:700;margin-top:var(--s2);display:inline-flex;align-items:center;gap:var(--s2);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
-.wcard .cta::after{content:"→";transition:transform var(--t-fast) var(--ease)}
-.wcard:hover .cta::after{transform:translateX(4px)}
-.c-unilag{background:#5C0E16}
-.c-hc{background:#4A30C9}
-.c-jaa{background:#0B5751}
-.c-ds{background:#3A080E}
-.c-ds .shot img{object-position:center top}
+/* ---------- home: case studies as disc cases ---------- */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.intro-line{display:flex;align-items:center;gap:var(--s3);margin:var(--s6) 0 var(--s2);flex-wrap:wrap}
+.deck-nav{margin-left:auto;display:flex;align-items:center;gap:var(--s2);font-size:var(--fs-sm);color:var(--text-muted)}
+.deck-nav span{margin-right:var(--s2)}
+.deck-nav button{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--raised);border:1px solid var(--line);color:var(--heading);transition:border-color var(--t-fast) var(--ease),opacity var(--t-fast) var(--ease)}
+.deck-nav button:hover{border-color:var(--heading)}
+.deck-nav button:disabled{opacity:.35;cursor:default}
+.deck{--cw:min(400px,74vw,max(240px,40svh));position:relative;display:flex;gap:var(--s6);width:100vw;margin-left:calc(50% - 50vw);padding:var(--s5) calc(50vw - var(--cw) / 2) var(--s4);overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;cursor:grab;overscroll-behavior-x:contain}
+.deck::-webkit-scrollbar{display:none}
+.deck.free{scroll-snap-type:none}
+.deck.dragging{cursor:grabbing}
+.case{--d:0;--ad:0;--on:1;flex:none;width:var(--cw);position:relative;scroll-snap-align:center}
+.case .cover{display:block;position:relative;aspect-ratio:1;color:#fff;text-decoration:none;cursor:inherit;user-select:none;-webkit-user-drag:none;transform:perspective(1300px) translateX(calc(var(--d) * -16%)) rotateY(calc(var(--d) * -34deg)) scale(calc(1 - var(--ad) * .12));will-change:transform}
+.case.is-on .cover{cursor:pointer}
+.case .disc{position:absolute;top:5%;left:calc(9% + var(--on) * 34%);width:90%;aspect-ratio:1;border-radius:50%;background:#dde4e5;border:1px solid rgba(10,52,59,.2);box-shadow:0 12px 26px -16px rgba(10,52,59,.6);transform:rotate(calc(var(--on) * 140deg))}
+.case .disc::before{content:"";position:absolute;inset:10%;border-radius:50%;border:1px solid rgba(10,52,59,.16)}
+.case .disc::after{content:"";position:absolute;inset:22%;border-radius:50%;border:1px solid rgba(10,52,59,.12)}
+.case .disc i{position:absolute;inset:31%;border-radius:50%;background:var(--cc-acc)}
+.case .disc i::before{content:"";position:absolute;inset:36%;border-radius:50%;background:var(--bg);border:1px solid rgba(10,52,59,.2)}
+.case .disc i::after{content:"";position:absolute;top:10%;left:45%;width:10%;height:10%;border-radius:50%;background:rgba(255,255,255,.85)}
+.case .sleeve{position:absolute;inset:0;display:block;border-radius:var(--r-sm);overflow:hidden;background:var(--cc);box-shadow:var(--shadow-float)}
+.case .sleeve::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6.5%;background:rgba(0,0,0,.26);border-right:1px solid rgba(255,255,255,.14)}
+.case .sleeve::after{content:"";position:absolute;inset:0;border-radius:inherit;border:1px solid rgba(255,255,255,.24);pointer-events:none}
+.case .name{position:absolute;left:13%;right:8%;top:8%;font-family:var(--font-display);font-weight:600;font-size:clamp(1.375rem,calc(var(--cw) * .088),2.125rem);line-height:1.05;letter-spacing:-.01em}
+.case .sleeve img{position:absolute;left:13%;bottom:0;width:87%;height:58%;object-fit:cover;object-position:left top;border-radius:var(--r-sm) 0 0 0;pointer-events:none}
+.case .info{padding-top:var(--s5);opacity:var(--on)}
+.case h3{font-family:var(--font-display);font-weight:600;font-size:var(--fs-xl);line-height:1.2;letter-spacing:-.005em;color:var(--heading)}
+.case .by{font-size:var(--fs-sm);line-height:1.45;color:var(--text-muted);margin-top:var(--s2)}
+.wout{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s4);margin-top:var(--s4)}
+.wout .v{font-family:var(--font-display);font-weight:600;font-size:var(--fs-xl);line-height:1;color:var(--text)}
+.wout .v{white-space:nowrap}
+.wout .l{font-size:var(--fs-xs);line-height:1.4;color:var(--text-muted);margin-top:var(--s1)}
+.case .btn{margin-top:var(--s5)}
+.c-unilag{--cc:#5C0E16;--cc-acc:#C9A227}
+.c-hc{--cc:#4A30C9;--cc-acc:#8F78F8}
+.c-jaa{--cc:#0B5751;--cc-acc:#3BD4BF}
+.c-ds{--cc:#3A080E;--cc-acc:#EBDCA8}
+@media (prefers-reduced-motion:reduce){.case .cover,.case .disc{transform:none}}
 
 /* ---------- home: sections ---------- */
 .sec{padding:var(--s8) 0 0}
@@ -220,7 +232,7 @@ a,button,[data-lb]{cursor:pointer}
 .socials svg{width:16px;height:16px;fill:currentColor}
 
 /* ---------- footer ---------- */
-footer{margin-top:var(--s9);background:var(--grain) var(--footer);color:var(--footer-text);position:relative;overflow:hidden;--mark:var(--accent)}
+footer{margin-top:var(--s9);background:var(--grain-inv) var(--footer);color:var(--footer-text);position:relative;overflow:hidden;--mark:var(--accent)}
 footer .wrap{padding-top:var(--s8);padding-bottom:var(--s7);max-width:1180px}
 .f-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--s6);align-items:flex-end}
 .f-top h2{font-family:var(--font-display);font-weight:600;font-size:clamp(2rem,4vw,3rem);line-height:1.08;max-width:14ch}
@@ -264,7 +276,7 @@ footer .wrap{padding-top:var(--s8);padding-bottom:var(--s7);max-width:1180px}
 .cs-hc{--c-dark:#131024;--c-dark2:#1B1638;--c-acc:#6C4DF6;--c-soft:#C9BDFB;--c-light:#FBFAFE;--c-ink:#211D33;--c-ink2:#56516B;--c-line:#E5E1F2;--c-accl:#5A3DE0;--c-active:rgba(108,77,246,.32);--mark:#8F78F8}
 .cs-jaa{--c-dark:#062E2A;--c-dark2:#0A3D38;--c-acc:#3BD4BF;--c-soft:#B5EFE6;--c-light:#F0FAF8;--c-ink:#1C2725;--c-ink2:#4E5D5A;--c-line:#DCEAE6;--c-accl:#0E5B55;--c-active:rgba(59,212,191,.2);--mark:#3BD4BF}
 
-.cs-rail{position:fixed;top:0;left:0;bottom:0;width:var(--rail);background:var(--grain) var(--c-dark);color:#f4ece8;display:flex;flex-direction:column;z-index:60;overflow-y:auto;scrollbar-width:none}
+.cs-rail{position:fixed;top:0;left:0;bottom:0;width:var(--rail);background:var(--grain-inv) var(--c-dark);color:#f4ece8;display:flex;flex-direction:column;z-index:60;overflow-y:auto;scrollbar-width:none}
 .cs-rail .brand{padding:var(--s5) var(--s5) var(--s3)}
 .cs-rail .back{display:inline-flex;align-items:center;gap:var(--s2);min-height:44px;font-size:var(--fs-sm);font-weight:700;color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.3);padding:0 var(--s4);border-radius:var(--r-pill);transition:border-color var(--t-fast) var(--ease)}
 .cs-rail .back:hover{border-color:#fff}
@@ -279,7 +291,7 @@ footer .wrap{padding-top:var(--s8);padding-bottom:var(--s7);max-width:1180px}
 
 .cs-main{margin-left:var(--rail)}
 .cs-in{max-width:1080px;margin:0 auto;padding:0 var(--s7)}
-.cs-hero{background:var(--grain) var(--c-dark);color:#f4ece8;position:relative;overflow:hidden}
+.cs-hero{background:var(--grain-inv) var(--c-dark);color:#f4ece8;position:relative;overflow:hidden}
 .cs-hero .cs-in{position:relative;padding-top:var(--s8);padding-bottom:0}
 .cs-logo{height:28px;width:auto;margin-bottom:var(--s4)}
 .cs-title{font-family:var(--font-display);font-weight:600;font-size:var(--fs-4xl);line-height:1.05;letter-spacing:-.015em;max-width:17ch;color:#fff}
@@ -298,7 +310,7 @@ footer .wrap{padding-top:var(--s8);padding-bottom:var(--s7);max-width:1180px}
 .cs-heroimg.pano img{aspect-ratio:auto}
 
 .band{padding:var(--s9) 0}
-.band.dark{background:var(--grain) var(--c-dark);color:#f4ece8}
+.band.dark{background:var(--grain-inv) var(--c-dark);color:#f4ece8}
 .h2{font-family:var(--font-display);font-weight:600;font-size:var(--fs-3xl);line-height:1.12;letter-spacing:-.01em;max-width:22ch;color:var(--c-ink)}
 .dark .h2{color:#fff}
 .lede{font-size:var(--fs-lg);color:var(--c-ink2);max-width:62ch;margin-top:var(--s4)}
@@ -326,7 +338,7 @@ footer .wrap{padding-top:var(--s8);padding-bottom:var(--s7);max-width:1180px}
 .bleed figcaption{padding:var(--s2) var(--s7) 0;font-size:var(--fs-sm);color:var(--c-ink2)}
 .dark .bleed figcaption{color:rgba(255,255,255,.76)}
 
-.story-gate{background:var(--grain) var(--c-dark2);color:#fff;padding:var(--s7) 0}
+.story-gate{background:var(--grain-inv) var(--c-dark2);color:#fff;padding:var(--s7) 0}
 .story-gate .cs-in{display:flex;flex-wrap:wrap;gap:var(--s5) var(--s7);align-items:center;justify-content:space-between}
 .story-gate h2{font-family:var(--font-display);font-weight:600;font-size:var(--fs-3xl);line-height:1.1}
 .story-gate p{color:rgba(255,255,255,.8);max-width:52ch;margin-top:var(--s2);font-size:var(--fs-md)}
@@ -449,9 +461,7 @@ footer .wrap{padding-top:var(--s8);padding-bottom:var(--s7);max-width:1180px}
   .cs [id]{scroll-margin-top:64px}
 }
 @media (max-width:860px){
-  .wcard.full{grid-template-columns:1fr}
-  .wcard.full .shot{padding:0 0 0 var(--s5);height:260px}
-  .cards,.ai-grid,.lead-grid,.fit,.g2,.gj,.gba,.gov,.trio{grid-template-columns:1fr}
+  .ai-grid,.lead-grid,.fit,.g2,.gj,.gba,.gov,.trio{grid-template-columns:1fr}
   .principles{grid-template-columns:1fr 1fr}
   .principles .p1,.principles .p2,.principles .p3,.principles .p4{grid-column:auto}
   .principles .p1{grid-column:1/-1}
@@ -466,8 +476,8 @@ footer .wrap{padding-top:var(--s8);padding-bottom:var(--s7);max-width:1180px}
   .nav nav{gap:0}
   .nav .btn .lbl{display:none}
   .nav .btn{min-width:44px;padding:0 var(--s3)}
-  .wcard .body{padding:var(--s5)}
-  .wcard:not(.full) .shot{height:220px;padding:var(--s5) var(--s5) 0}
+  .deck{--cw:min(400px,78vw,max(240px,44svh));gap:var(--s5)}
+  .deck-nav span{display:none}
   .principles{grid-template-columns:1fr}
   .lead-stats{grid-template-columns:1fr}
   .lead-stats>div{display:flex;align-items:baseline;gap:var(--s4);padding:var(--s4)}
@@ -518,64 +528,74 @@ footer .wrap{padding-top:var(--s8);padding-bottom:var(--s7);max-width:1180px}
     <div class="intro-line rv">
       <div class="msg">Oh hello. Here’s the work I’m proudest of.</div>
       <div class="stamp"><img src="assets/av-lejourn.bc4cd465.png" alt="">10m ago</div>
+      <div class="deck-nav">
+        <span>Swipe or drag</span>
+        <button type="button" id="deckPrev" aria-label="Previous case study"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+        <button type="button" id="deckNext" aria-label="Next case study"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </div>
     </div>
 
-    <div class="cards" id="work" style="scroll-margin-top:84px">
-      <a class="wcard full c-unilag rv" href="#/unilag-product">
-        <div class="body">
+    <div class="deck" id="work" role="group" aria-roledescription="carousel" aria-label="Case studies" style="scroll-margin-top:84px">
+      <article class="case c-unilag">
+        <a class="cover" href="#/unilag-product" tabindex="-1" aria-hidden="true" draggable="false">
+          <span class="disc"><i></i></span>
+          <span class="sleeve">
+            <span class="name">UNILAG Transformation</span>
+            <img src="assets/portal-dashboard-1.06da7df6.webp" alt="" width="1440" height="1271" loading="eager" draggable="false">
+          </span>
+        </a>
+        <div class="info">
           <h3>Redesigning how a university of 65,000 people actually works.</h3>
-          <p class="by">UNILAG Transformation for the University of Lagos. Lead Product Designer across six enterprise products.</p>
-          <div class="wout">
-            <div><div class="v">3.85 → 7.5</div><div class="l">website satisfaction, out of 10</div></div>
-            <div><div class="v">~85%</div><div class="l">of new-student onboarding now online</div></div>
-            <div><div class="v">19+</div><div class="l">ERP modules, 4 dev partners</div></div>
-          </div>
-          <span class="cta">Read the case study</span>
+          <p class="by">For the University of Lagos. Lead Product Designer across six enterprise products.</p>
+          <div class="wout"><div><div class="v">3.85 → 7.5</div><div class="l">website satisfaction, out of 10</div></div><div><div class="v">~85%</div><div class="l">of new-student onboarding now online</div></div><div><div class="v">19+</div><div class="l">ERP modules, 4 dev partners</div></div></div>
+          <a class="btn" href="#/unilag-product">Read the case study<span class="sr">: UNILAG Transformation</span></a>
         </div>
-        <div class="shot"><img src="assets/portal-dashboard-1.06da7df6.webp" alt="UNILAG Universe student portal dashboard" width="1440" height="1271" loading="eager"></div>
-      </a>
-
-      <a class="wcard c-hc rv" href="#/heckercare">
-        <div class="shot"><img src="assets/desk3.693f1054.webp" alt="Heckercare clinician workspace with patient profile and treatment tabs" width="1800" height="1017" loading="lazy"></div>
-        <div class="body">
+      </article>
+      <article class="case c-hc">
+        <a class="cover" href="#/heckercare" tabindex="-1" aria-hidden="true" draggable="false">
+          <span class="disc"><i></i></span>
+          <span class="sleeve">
+            <span class="name">Heckercare</span>
+            <img src="assets/desk3.693f1054.webp" alt="" width="1800" height="1017" loading="eager" draggable="false">
+          </span>
+        </a>
+        <div class="info">
           <h3>Hospital management that meets each role where it works.</h3>
-          <p class="by">Heckercare, built at Heckerbella.</p>
-          <div class="wout">
-            <div><div class="v">25 → 10</div><div class="l">minutes from arrival to ward</div></div>
-            <div><div class="v">72 → 82</div><div class="l">SUS across testing</div></div>
-            <div><div class="v">3</div><div class="l">hospitals running it</div></div>
-          </div>
-          <span class="cta">Read the case study</span>
+          <p class="by">Built at Heckerbella, running in three Nigerian hospitals.</p>
+          <div class="wout"><div><div class="v">25 → 10</div><div class="l">minutes from arrival to ward</div></div><div><div class="v">72 → 82</div><div class="l">SUS across testing</div></div><div><div class="v">3</div><div class="l">hospitals running it</div></div></div>
+          <a class="btn" href="#/heckercare">Read the case study<span class="sr">: Heckercare</span></a>
         </div>
-      </a>
-
-      <a class="wcard c-jaa rv" href="#/jaa">
-        <div class="shot"><img src="assets/g01-dashboard.3ba20a6d.webp" alt="Career Connect alumni dashboard" width="1701" height="1211" loading="lazy"></div>
-        <div class="body">
+      </article>
+      <article class="case c-jaa">
+        <a class="cover" href="#/jaa" tabindex="-1" aria-hidden="true" draggable="false">
+          <span class="disc"><i></i></span>
+          <span class="sleeve">
+            <span class="name">Career Connect</span>
+            <img src="assets/g01-dashboard.3ba20a6d.webp" alt="" width="1701" height="1211" loading="lazy" draggable="false">
+          </span>
+        </a>
+        <div class="info">
           <h3>Connecting alumni to recruiters across 10+ African countries.</h3>
-          <p class="by">Career Connect for Junior Achievement Africa.</p>
-          <div class="wout">
-            <div><div class="v">5,846</div><div class="l">alumni on the platform</div></div>
-            <div><div class="v">92%</div><div class="l">profile setup completion, up from 65%</div></div>
-            <div><div class="v">82</div><div class="l">SUS score</div></div>
-          </div>
-          <span class="cta">Read the case study</span>
+          <p class="by">For Junior Achievement Africa.</p>
+          <div class="wout"><div><div class="v">5,846</div><div class="l">alumni on the platform</div></div><div><div class="v">92%</div><div class="l">profile setup completion, up from 65%</div></div><div><div class="v">82</div><div class="l">SUS score</div></div></div>
+          <a class="btn" href="#/jaa">Read the case study<span class="sr">: Career Connect</span></a>
         </div>
-      </a>
-
-      <a class="wcard full c-ds rv" href="#/unilag">
-        <div class="body">
+      </article>
+      <article class="case c-ds">
+        <a class="cover" href="#/unilag" tabindex="-1" aria-hidden="true" draggable="false">
+          <span class="disc"><i></i></span>
+          <span class="sleeve">
+            <span class="name">UNILAG DS</span>
+            <img src="assets/tokens-theme.6c28e65e.png" alt="" width="1003" height="1050" loading="lazy" draggable="false">
+          </span>
+        </a>
+        <div class="info">
           <h3>One design system, four engineering vendors, one recognisable product.</h3>
-          <p class="by">UNILAG DS, the design system behind it all: architecture and governance.</p>
-          <div class="wout">
-            <div><div class="v">240+</div><div class="l">published tokens, 5 collections</div></div>
-            <div><div class="v">70–80%</div><div class="l">of each new portal built from existing patterns</div></div>
-            <div><div class="v">~7 wks</div><div class="l">per new portal in Phase 2</div></div>
-          </div>
-          <span class="cta">Read the case study</span>
+          <p class="by">The design system behind the transformation: architecture and governance.</p>
+          <div class="wout"><div><div class="v">240+</div><div class="l">published tokens, 5 collections</div></div><div><div class="v">70–80%</div><div class="l">of each new portal built from existing patterns</div></div><div><div class="v">~7 wks</div><div class="l">per new portal in Phase 2</div></div></div>
+          <a class="btn" href="#/unilag">Read the case study<span class="sr">: UNILAG DS</span></a>
         </div>
-        <div class="shot"><img src="assets/tokens-theme.6c28e65e.png" alt="UNILAG DS theme token collection in Figma" width="1003" height="1050" loading="lazy"></div>
-      </a>
+      </article>
     </div>
 
     <!-- more work -->
@@ -1720,8 +1740,94 @@ footer .wrap{padding-top:var(--s8);padding-bottom:var(--s7);max-width:1180px}
   var fi = 0, fe = document.getElementById("fact");
   setInterval(function(){ fi = (fi + 1) % FACTS.length; fe.textContent = FACTS[fi]; }, 6000);
 
-  window.addEventListener("hashchange", render);
+  // case studies as disc cases: a native snap scroller with a 3D transform that follows it
+  var deck = document.getElementById("work"), kickDeck = function(){};
+  if (deck) (function(){
+    var cases = Array.prototype.slice.call(deck.querySelectorAll(".case"));
+    var prev = document.getElementById("deckPrev"), next = document.getElementById("deckNext");
+    var cur = cases.map(function(){ return 0; }), raf = 0, started = false;
+    function targets(){
+      var mid = deck.scrollLeft + deck.clientWidth / 2;
+      return cases.map(function(c){ return (c.offsetLeft + c.offsetWidth / 2 - mid) / c.offsetWidth; });
+    }
+    function nearest(t){ var b = 0; t.forEach(function(v, i){ if (Math.abs(v) < Math.abs(t[b])) b = i; }); return b; }
+    function frame(){
+      raf = 0;
+      if (!deck.clientWidth) return;
+      var t = targets(), moving = false, k = (reduce || !started) ? 1 : 0.16;
+      started = true;
+      cases.forEach(function(c, i){
+        cur[i] += (t[i] - cur[i]) * k;
+        if (Math.abs(t[i] - cur[i]) > 0.002) moving = true; else cur[i] = t[i];
+        var d = Math.max(-2.4, Math.min(2.4, cur[i])), ad = Math.abs(d);
+        c.style.setProperty("--d", d.toFixed(4));
+        c.style.setProperty("--ad", Math.min(ad, 1.8).toFixed(4));
+        c.style.setProperty("--on", Math.max(0, 1 - ad * 1.6).toFixed(4));
+        c.style.zIndex = String(50 - Math.round(ad * 10));
+      });
+      var on = nearest(t);
+      cases.forEach(function(c, i){ c.classList.toggle("is-on", i === on); });
+      if (prev) prev.disabled = on === 0;
+      if (next) next.disabled = on === cases.length - 1;
+      if (moving) raf = requestAnimationFrame(frame);
+    }
+    kickDeck = function(){ if (!raf) raf = requestAnimationFrame(frame); };
+    function go(i){
+      i = Math.max(0, Math.min(cases.length - 1, i));
+      var c = cases[i];
+      deck.scrollTo({ left: c.offsetLeft + c.offsetWidth / 2 - deck.clientWidth / 2, behavior: reduce ? "auto" : "smooth" });
+    }
+    deck.addEventListener("scroll", kickDeck, { passive: true });
+    window.addEventListener("resize", kickDeck);
+    if (prev) prev.addEventListener("click", function(){ go(nearest(targets()) - 1); });
+    if (next) next.addEventListener("click", function(){ go(nearest(targets()) + 1); });
+    deck.addEventListener("keydown", function(e){
+      if (e.key === "ArrowRight") { e.preventDefault(); go(nearest(targets()) + 1); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); go(nearest(targets()) - 1); }
+    });
+    deck.addEventListener("focusin", function(e){ var c = e.target.closest(".case"); if (c) go(cases.indexOf(c)); });
+
+    // mouse drag with a little throw; touch and trackpads use the native scroll
+    var down = null, moved = false, justDragged = false, lastX = 0, lastT = 0, vel = 0, freeTimer = 0;
+    deck.addEventListener("dragstart", function(e){ e.preventDefault(); });
+    deck.addEventListener("pointerdown", function(e){
+      if (e.pointerType !== "mouse" || e.button !== 0) return;
+      down = { x: e.clientX, left: deck.scrollLeft }; moved = false; vel = 0; lastX = e.clientX; lastT = e.timeStamp;
+    });
+    window.addEventListener("pointermove", function(e){
+      if (!down) return;
+      var dx = e.clientX - down.x;
+      if (!moved && Math.abs(dx) > 6) { moved = true; clearTimeout(freeTimer); deck.classList.add("dragging", "free"); }
+      if (!moved) return;
+      deck.scrollLeft = down.left - dx;
+      var dt = e.timeStamp - lastT;
+      if (dt > 0) { vel = 0.7 * vel + 0.3 * ((e.clientX - lastX) / dt); lastX = e.clientX; lastT = e.timeStamp; }
+    });
+    function release(){
+      if (!down) return;
+      var was = moved; down = null; moved = false;
+      if (!was) return;
+      justDragged = true; setTimeout(function(){ justDragged = false; }, 60);
+      deck.classList.remove("dragging");
+      var mid = deck.scrollLeft - vel * 260 + deck.clientWidth / 2, best = 0, bd = Infinity;
+      cases.forEach(function(c, i){ var dd = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid); if (dd < bd) { bd = dd; best = i; } });
+      go(best);
+      freeTimer = setTimeout(function(){ deck.classList.remove("free"); }, 700);
+    }
+    window.addEventListener("pointerup", release);
+    window.addEventListener("pointercancel", release);
+    // a click on a case that is not in front brings it to the front instead of opening it
+    deck.addEventListener("click", function(e){
+      if (justDragged) { e.preventDefault(); e.stopPropagation(); return; }
+      var c = e.target.closest(".case"); if (!c || e.detail === 0) return;
+      var i = cases.indexOf(c);
+      if (i !== nearest(targets())) { e.preventDefault(); e.stopPropagation(); go(i); }
+    }, true);
+  })();
+
+  window.addEventListener("hashchange", function(){ render(); kickDeck(); });
   render();
+  kickDeck();
 })();
 </script>
 </body>
