@@ -126,6 +126,10 @@ a,button,[data-lb]{cursor:pointer}
 .hero h1{font-family:var(--font-display);font-weight:600;font-size:clamp(2.875rem,6.6vw,5.5rem);line-height:1;letter-spacing:-.025em;color:var(--heading);max-width:15ch}
 .todo{border:1.5px dashed #b07d00!important;background:#fff8e6!important;color:#6b4c00!important}
 .todo-tag{font-size:var(--fs-xs);font-weight:700;color:#6b4c00}
+.dg .todo{padding:var(--s3) var(--s4);border-radius:var(--r-sm)}
+.dg .todo h4,.dg .todo p,.band.todo .h2,.band.todo .lede{color:#6b4c00!important}
+.band.todo{border-left:0!important;border-right:0!important}
+.cs-rail button.todo{color:#6b4c00!important}
 
 /* ---------- home: case studies as disc cases ---------- */
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -290,6 +294,7 @@ footer .wrap{padding-top:var(--s8);padding-bottom:var(--s7);max-width:1180px}
 .cs-rail .mail button{display:inline-flex;align-items:center;min-height:44px;color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:3px}
 
 .cs-main{margin-left:var(--rail)}
+.cs-page footer{margin-left:248px;margin-top:0}
 .cs-in{max-width:1080px;margin:0 auto;padding:0 var(--s7)}
 .cs-hero{background:var(--grain-inv) var(--c-dark);color:#f4ece8;position:relative;overflow:hidden}
 .cs-hero .cs-in{position:relative;padding-top:var(--s8);padding-bottom:0}
@@ -453,6 +458,7 @@ footer .wrap{padding-top:var(--s8);padding-bottom:var(--s7);max-width:1180px}
   .cs-rail nav{flex-direction:row;padding:var(--s2) 0;gap:var(--s1)}
   .cs-rail nav button{white-space:nowrap;padding:0 var(--s3);width:auto}
   .cs-main{margin-left:0}
+  .cs-page footer{margin-left:0}
   .cs-in{padding:0 var(--s5)}
   .bleed,.scroller{margin-left:calc(var(--s5) * -1);margin-right:calc(var(--s5) * -1)}
   .bleed figcaption{padding:var(--s2) var(--s5) 0}
@@ -850,6 +856,7 @@ footer .wrap{padding-top:var(--s8);padding-bottom:var(--s7);max-width:1180px}
       <button data-go="up-dec"><span>The calls we made</span></button>
       <button data-go="up-lead"><span>Leading the delivery</span></button>
       <button data-go="up-out"><span>Outcomes &amp; lessons</span></button>
+      <button class="todo" data-go="up-diff"><span>What I’d do differently</span></button>
     </nav>
     <p class="mail">Hiring? <button data-copy>Copy my email</button></p>
   </aside>
@@ -858,18 +865,18 @@ footer .wrap{padding-top:var(--s8);padding-bottom:var(--s7);max-width:1180px}
     <header class="cs-hero" id="up-ov">
       <div class="cs-in">
         <h1 class="cs-title rv">Redesigning how a university of 65,000 people <span class="mark">actually works</span>.</h1>
-        <p class="cs-ov rv">UNILAG ran on paper forms, wet signatures and approval chains measured in weeks. I led end-to-end product design for its digital transformation: <strong>the public website, a 19+ module ERP, a student portal, guided onboarding and a unified document platform</strong>, shipped through four independent engineering partners in under two years. Website satisfaction nearly doubled, and most new-student onboarding now happens online.</p>
+        <p class="cs-ov rv">UNILAG ran on paper forms, wet signatures and approval chains measured in weeks. I led product design for its digital transformation: <strong>the public website, a 19+ module ERP, a student portal, guided onboarding and a unified document platform</strong>, shipped through four independent engineering partners in under two years.</p>
         <div class="cs-outs rv">
-          <div><div class="v">3.85 → 7.5</div><div class="l">website satisfaction out of 10, from 1,000+ survey responses</div></div>
-          <div><div class="v">~85%</div><div class="l">of new-student onboarding now completed online</div></div>
-          <div><div class="v">65,000+</div><div class="l">users: 60,000+ students and 5,000+ staff</div></div>
-          <div><div class="v">~7 wks</div><div class="l">per new portal in Phase 2, across 7 student populations</div></div>
+          <div><div class="v">3.85 → 7.5</div><div class="l">website satisfaction out of 10</div></div>
+          <div><div class="v">~85%</div><div class="l">of new-student onboarding now online</div></div>
+          <div><div class="v">65,000+</div><div class="l">users: 60,000+ students, 5,000+ staff</div></div>
+          <div><div class="v">~7 wks</div><div class="l">per new portal in Phase 2, across 7 populations</div></div>
         </div>
         <div class="cs-facts rv">
           <div><b>Role</b>Lead Product Designer: strategy, research, product definition, team leadership</div>
           <div><b>Team</b>5 designers, 3 product managers, 10+ requirement gatherers</div>
-          <div><b>Client</b>University of Lagos, via Heckerbella Ltd.</div>
-          <div><b>Timeline</b>Website in March 2025, ERP and portals from October 2025, Phase 2 in 2026</div>
+          <div><b>Client</b>University of Lagos, via Heckerbella</div>
+          <div><b>Timeline</b>Website March 2025, ERP and portals from October 2025, Phase 2 in 2026</div>
         </div>
         <figure class="cs-heroimg rv"><img class="zoom" data-lb="assets/portal-journey-1.f2b66bc2.webp" src="assets/portal-journey-1.f2b66bc2.webp" alt="UNILAG Universe: My Academic Journey, with CGPA trend, predicted final class and degree progress" width="1440" height="1734"></figure>
       </div>
@@ -878,25 +885,24 @@ footer .wrap{padding-top:var(--s8);padding-bottom:var(--s7);max-width:1180px}
     <section class="band" id="up-work">
       <div class="cs-in">
         <h2 class="h2">Role-aware operations for staff. A planning tool for students.</h2>
-        <p class="lede">Staff get dashboards built around the next action in their job; students get a portal that plans, not just records. Click any screen to see it full size.</p>
 
-        <figure class="fig rv"><div class="frame"><img class="zoom" data-lb="assets/erp-medical-1.9904b802.webp" src="assets/erp-medical-1.9904b802.webp" alt="UNILAG ERP Medical Centre dashboard" width="1515" height="1025" loading="lazy"></div><figcaption><span class="tg">UNILAG ERP</span>Medical Centre: live pipelines, system alerts and a clear next action for each role.</figcaption></figure>
+        <figure class="fig rv"><div class="frame"><img class="zoom" data-lb="assets/erp-medical-1.9904b802.webp" src="assets/erp-medical-1.9904b802.webp" alt="UNILAG ERP Medical Centre dashboard" width="1515" height="1025" loading="lazy"></div><figcaption><span class="tg">UNILAG ERP</span>Medical Centre: live pipelines, alerts and a clear next action per role.</figcaption></figure>
 
         <div class="gj">
-          <figure class="fig rv"><div class="frame crop" style="--ar:16/13"><img class="zoom" data-lb="assets/portal-improvement-1.c93ae16d.webp" src="assets/portal-improvement-1.c93ae16d.webp" alt="CGPA goal planning with the grade needed per remaining course" width="1440" height="2787" loading="lazy"></div><figcaption><span class="tg">Goal planning</span>Set a target CGPA; the portal works out the grade needed in each remaining course.</figcaption></figure>
+          <figure class="fig rv"><div class="frame crop" style="--ar:16/13"><img class="zoom" data-lb="assets/portal-improvement-1.c93ae16d.webp" src="assets/portal-improvement-1.c93ae16d.webp" alt="CGPA goal planning with the grade needed per remaining course" width="1440" height="2787" loading="lazy"></div><figcaption><span class="tg">Goal planning</span>Set a target CGPA and see the grade each remaining course needs.</figcaption></figure>
           <figure class="fig rv"><div class="frame crop" style="--ar:9/14.6"><img class="zoom" data-lb="assets/portal-journey-mobile-1.ce1a8414.webp" src="assets/portal-journey-mobile-1.ce1a8414.webp" alt="My Academic Journey on mobile" width="804" height="6130" loading="lazy"></div><figcaption><span class="tg">Mobile</span>The same journey, restacked for the device most students own.</figcaption></figure>
         </div>
       </div>
       <figure class="bleed rv" style="margin-left:0;margin-right:0;margin-top:40px;background:#2E060B"><img data-lb="assets/ds-sidebars-panorama-1.1c83530e.webp" class="zoom" src="assets/ds-sidebars-panorama-1.1c83530e.webp" alt="About thirty module navigation configurations side by side" width="8000" height="1231" loading="lazy"></figure>
       <div class="cs-in">
-        <p class="src">About 30 module configurations of one navigation: HRMD, Bursary, Registrar, Medical, Student Affairs, Grants, Records and more.</p>
+        <p class="src">About 30 module configurations of one navigation, from HRMD and Bursary to Grants and Records.</p>
         <div class="g2">
-          <figure class="fig rv"><div class="frame crop" style="--ar:16/10.4"><img class="zoom" data-lb="assets/erp-registrar-1.9d9c6f5a.webp" src="assets/erp-registrar-1.9d9c6f5a.webp" alt="Registrar dashboard" width="1440" height="930" loading="lazy"></div><figcaption><span class="tg">Registrar</span>An operational command centre: approvals, correspondence, certificates.</figcaption></figure>
+          <figure class="fig rv"><div class="frame crop" style="--ar:16/10.4"><img class="zoom" data-lb="assets/erp-registrar-1.9d9c6f5a.webp" src="assets/erp-registrar-1.9d9c6f5a.webp" alt="Registrar dashboard" width="1440" height="930" loading="lazy"></div><figcaption><span class="tg">Registrar</span>Approvals, correspondence and certificates in one place.</figcaption></figure>
           <figure class="fig rv"><div class="frame crop" style="--ar:16/10.4"><img class="zoom" data-lb="assets/erp-disbursement-1.fe7d9a99.webp" src="assets/erp-disbursement-1.fe7d9a99.webp" alt="Grant disbursement table with staged statuses" width="1442" height="930" loading="lazy"></div><figcaption><span class="tg">Grants</span>Staged disbursement, Bursary to RMO to Audit to Paid, visible to everyone.</figcaption></figure>
-          <figure class="fig rv"><div class="frame crop" style="--ar:16/11"><img class="zoom" data-lb="assets/erp-student-affairs-1.33090013.webp" src="assets/erp-student-affairs-1.33090013.webp" alt="Student Affairs disciplinary investigation timeline" width="1440" height="1485" loading="lazy"></div><figcaption><span class="tg">Student Affairs</span>Investigations as attributed, timestamped milestones with guided next actions.</figcaption></figure>
+          <figure class="fig rv"><div class="frame crop" style="--ar:16/11"><img class="zoom" data-lb="assets/erp-student-affairs-1.33090013.webp" src="assets/erp-student-affairs-1.33090013.webp" alt="Student Affairs disciplinary investigation timeline" width="1440" height="1485" loading="lazy"></div><figcaption><span class="tg">Student Affairs</span>Investigations as attributed, timestamped milestones.</figcaption></figure>
           <figure class="fig rv"><div class="frame crop" style="--ar:16/11"><img class="zoom" data-lb="assets/erp-postutme-1.5227012e.webp" src="assets/erp-postutme-1.5227012e.webp" alt="Post-UTME examination management" width="1442" height="1386" loading="lazy"></div><figcaption><span class="tg">Admissions</span>12,500+ completed exams: scheduling, anomalies and results in one view.</figcaption></figure>
-          <figure class="fig rv"><div class="frame crop" style="--ar:16/11"><img class="zoom" data-lb="assets/portal-payments-1.900b1dad.webp" src="assets/portal-payments-1.900b1dad.webp" alt="Student payments with outstanding, paid and pending" width="1440" height="1377" loading="lazy"></div><figcaption><span class="tg">Payments</span>Outstanding, paid and pending: states students once discovered by queuing at Bursary.</figcaption></figure>
-          <figure class="fig rv"><div class="frame crop" style="--ar:16/11"><img class="zoom" data-lb="assets/onboarding-screening-1.b536e700.webp" src="assets/onboarding-screening-1.b536e700.webp" alt="Onboarding appointment confirmation with QR token" width="1440" height="2890" loading="lazy"></div><figcaption><span class="tg">Onboarding</span>A six-step wizard with QR entry tokens. About 85% of new-student onboarding now happens online.</figcaption></figure>
+          <figure class="fig rv"><div class="frame crop" style="--ar:16/11"><img class="zoom" data-lb="assets/portal-payments-1.900b1dad.webp" src="assets/portal-payments-1.900b1dad.webp" alt="Student payments with outstanding, paid and pending" width="1440" height="1377" loading="lazy"></div><figcaption><span class="tg">Payments</span>Outstanding, paid and pending: states students once queued at Bursary to learn.</figcaption></figure>
+          <figure class="fig rv"><div class="frame crop" style="--ar:16/11"><img class="zoom" data-lb="assets/onboarding-screening-1.b536e700.webp" src="assets/onboarding-screening-1.b536e700.webp" alt="Onboarding appointment confirmation with QR token" width="1440" height="2890" loading="lazy"></div><figcaption><span class="tg">Onboarding</span>A six-step wizard with QR entry tokens.</figcaption></figure>
         </div>
         <figure class="fig rv"><div class="frame crop" style="--ar:16/10"><img class="zoom" data-lb="assets/web-home-1.dee47ba1.webp" src="assets/web-home-1.dee47ba1.webp" alt="UNILAG public website homepage, The Nation's Pride" width="2880" height="1800" loading="lazy"></div><figcaption><span class="tg">Website</span>“The Nation’s Pride”: the public website that opened the door.</figcaption></figure>
       </div>
@@ -904,7 +910,7 @@ footer .wrap{padding-top:var(--s8);padding-bottom:var(--s7);max-width:1180px}
 
     <div class="story-gate">
       <div class="cs-in">
-        <div><h2>The full story</h2><p>Everything below is the reasoning: the context, the calls we made and why, how the team ran, and what I carry forward.</p></div>
+        <div><h2>The full story</h2></div>
         <div class="acts"><button class="btn light" data-go="up-ctx">Read the reasoning ↓</button><button class="btn line" data-go="up-out">Skip to outcomes</button></div>
       </div>
     </div>
@@ -912,13 +918,13 @@ footer .wrap{padding-top:var(--s8);padding-bottom:var(--s7);max-width:1180px}
     <section class="band" id="up-ctx">
       <div class="cs-in">
         <h2 class="h2">Six user groups, one institution, decades of paper.</h2>
-        <p class="lede">A single admission crossed five departments, each re-verifying the others’ work. The people inside that machine, <strong>students, lecturers, administrators, medical staff, registry officers and executives</strong>, each lived a different version of the same dysfunction.</p>
+        <p class="lede">A single admission crossed five departments, each re-verifying the others’ work. <strong>Students, lecturers, administrators, medical staff, registry officers and executives</strong> each lived a different version of the same dysfunction.</p>
         <div class="gba">
           <div>
             <figure class="fig rv"><div class="frame"><img class="zoom" data-lb="assets/legacy-school-admin-1.126bbfc6.webp" src="assets/legacy-school-admin-1.126bbfc6.webp" alt="Legacy ERP: a flat wall of links" width="1597" height="810" loading="lazy"></div><figcaption><span class="tg">Before</span>The legacy ERP: hundreds of functions as a flat wall of links.</figcaption></figure>
             <figure class="fig rv"><div class="frame"><img class="zoom" data-lb="assets/legacy-portal-dashboard-1.9ae838aa.webp" src="assets/legacy-portal-dashboard-1.9ae838aa.webp" alt="Old student portal" width="2393" height="1328" loading="lazy"></div><figcaption><span class="tg">Before</span>The old student portal: bare screens, no journey, no feedback.</figcaption></figure>
           </div>
-          <figure class="fig rv"><div class="frame crop" style="--ar:16/14"><img class="zoom" data-lb="assets/hrmd-recruitment-1.6b9c46de.webp" src="assets/hrmd-recruitment-1.6b9c46de.webp" alt="HRMD recruitment management" width="1440" height="1265" loading="lazy"></div><figcaption><span class="tg">After, in HRMD</span>Recruitment from vacancy to onboarding, with every approval accounted for.</figcaption></figure>
+          <figure class="fig rv"><div class="frame crop" style="--ar:16/14"><img class="zoom" data-lb="assets/hrmd-recruitment-1.6b9c46de.webp" src="assets/hrmd-recruitment-1.6b9c46de.webp" alt="HRMD recruitment management" width="1440" height="1265" loading="lazy"></div><figcaption><span class="tg">After, in HRMD</span>Recruitment from vacancy to onboarding, every approval accounted for.</figcaption></figure>
         </div>
       </div>
     </section>
@@ -926,9 +932,9 @@ footer .wrap{padding-top:var(--s8);padding-bottom:var(--s7);max-width:1180px}
     <section class="band dark" id="up-res">
       <div class="cs-in">
         <h2 class="h2">We mapped the institution before we drew the product.</h2>
-        <p class="lede">A field team of <strong>10+ requirement gatherers</strong> went unit by unit, turning every office’s real workflow into flow charts. With <strong>three product managers</strong>, my team and I analysed those charts before a single PRD was written, so we understood cross-unit dependencies long before the first screen.</p>
-        <p class="prose">For the public website, a survey drew <strong>1,000+ responses</strong> from students and staff. Outdated information, navigation problems, poor mobile access and slow loading dominated, and the existing site scored just <strong>3.85 out of 10</strong>.</p>
-        <figure class="fig rv"><div class="frame crop" style="--ar:16/8"><img class="zoom" data-lb="assets/flow-recruitment-swimlane-1.6186043e.webp" src="assets/flow-recruitment-swimlane-1.6186043e.webp" alt="Recruitment workflow swimlane across eight roles" width="8000" height="6021" loading="lazy"></div><figcaption><span class="tg">Workflow first</span>Every module began as a cross-role swimlane. We designed the process before the interface.</figcaption></figure>
+        <p class="lede"><strong>10+ requirement gatherers</strong> went unit by unit, turning every office’s real workflow into flow charts. With <strong>three product managers</strong>, my team and I analysed them before a single PRD was written, so we knew the cross-unit dependencies before the first screen.</p>
+        <p class="prose">For the public website, a survey drew <strong>1,000+ responses</strong> from students and staff. Outdated information, poor navigation, weak mobile access and slow loading dominated, and the site scored <strong>3.85 out of 10</strong>.</p>
+        <figure class="fig rv"><div class="frame crop" style="--ar:16/8"><img class="zoom" data-lb="assets/flow-recruitment-swimlane-1.6186043e.webp" src="assets/flow-recruitment-swimlane-1.6186043e.webp" alt="Recruitment workflow swimlane across eight roles" width="8000" height="6021" loading="lazy"></div><figcaption><span class="tg">Workflow first</span>Every module began as a cross-role swimlane: process before interface.</figcaption></figure>
         <div class="callout"><span class="k">The insight that shaped everything</span><p>The problem was not missing technology; it was <strong>missing trust in shared data</strong>. Bursary re-verified payments already confirmed elsewhere, departments kept private spreadsheets, and digital records still demanded wet signatures.</p></div>
       </div>
     </section>
@@ -936,13 +942,14 @@ footer .wrap{padding-top:var(--s8);padding-bottom:var(--s7);max-width:1180px}
     <section class="band" id="up-dec">
       <div class="cs-in">
         <h2 class="h2">Five decisions that shaped the product.</h2>
-        <p class="lede">What we chose at each fork, and why it held up.</p>
 
         <article class="decision rv">
           <div class="dh"><h3>Prove it with the website first.</h3></div>
           <div class="dg">
-            <div><h4>What we did</h4><p>Started with the most visible, most measurable product: the public website, redesigned from research up with a new information architecture.</p></div>
-            <div><h4>Why it worked</h4><p>Satisfaction moved from <strong>3.85 to 7.5</strong>. That measurable win bought the institutional trust the ERP needed, and the ERP’s foundations made Phase 2 fast. Sequence is strategy.</p></div>
+            <div class="todo"><h4>The obvious route</h4><p><span class="todo-tag">To add.</span> What would most teams have started with? One line.</p></div>
+            <div><h4>What we did</h4><p>Started with the most visible, most measurable product: the public website, rebuilt from research up with a new information architecture.</p></div>
+            <div class="todo"><h4>What it cost</h4><p><span class="todo-tag">To add.</span> What did starting with the website delay or cost? One line.</p></div>
+            <div><h4>What it changed</h4><p>Satisfaction moved from <strong>3.85 to 7.5</strong>. That win bought the institutional trust the ERP needed.</p></div>
           </div>
           <div class="dimg crop"><img class="zoom" data-lb="assets/web-megamenu.6bc103d1.webp" src="assets/web-megamenu.6bc103d1.webp" alt="Website mega menu organised around user journeys" width="2880" height="2048" loading="lazy"></div>
         </article>
@@ -950,16 +957,20 @@ footer .wrap{padding-top:var(--s8);padding-bottom:var(--s7);max-width:1180px}
         <article class="decision rv">
           <div class="dh"><h3>Skip wireframes; validate with high-fidelity screens.</h3></div>
           <div class="dg">
-            <div><h4>What we did</h4><p>Took high-fidelity screens and prototypes straight to stakeholder reviews, instead of the textbook wireframe stage.</p></div>
-            <div><h4>Why it worked</h4><p>University stakeholders couldn’t evaluate abstractions; they only gave real feedback when interfaces looked real. Buy-in that committees had stalled on for months arrived in single meetings. <strong>The cost:</strong> wasteful by textbook standards, which the design system made affordable.</p></div>
+            <div><h4>The obvious route</h4><p>The textbook sequence: wireframes first, high fidelity later.</p></div>
+            <div><h4>What we did</h4><p>Took high-fidelity screens and prototypes straight to stakeholder reviews.</p></div>
+            <div><h4>What it cost</h4><p>Wasteful by textbook standards. The design system made it affordable.</p></div>
+            <div><h4>What it changed</h4><p>Stakeholders couldn’t evaluate abstractions; they gave real feedback only when interfaces looked real. Buy-in that committees had stalled on for months arrived in single meetings.</p></div>
           </div>
         </article>
 
         <article class="decision rv">
           <div class="dh"><h3>Design the trust into the product.</h3></div>
           <div class="dg">
+            <div class="todo"><h4>The obvious route</h4><p><span class="todo-tag">To add.</span> What was the expected fix for the paper process? One line.</p></div>
             <div><h4>What we did</h4><p>Attributed actions, timestamped approvals, audit trails and digital clearance states in every module, plus <strong>Logs &amp; Remarks</strong>: one thread where every party, from HR Officer to Dean, reads and responds.</p></div>
-            <div><h4>Why it worked</h4><p>It answered the real problem: nobody trusted shared data. Logs &amp; Remarks transformed collaboration, process visibility and accountability across the institution. It’s the feature I’m proudest of.</p></div>
+            <div class="todo"><h4>What it cost</h4><p><span class="todo-tag">To add.</span> What did audit trails and Logs &amp; Remarks cost: time, extra screens, pushback? One line.</p></div>
+            <div><h4>What it changed</h4><p>It answered the real problem: nobody trusted shared data. Logs &amp; Remarks transformed collaboration, visibility and accountability across the institution. It’s the feature I’m proudest of.</p></div>
           </div>
           <div class="dimg"><img class="zoom" data-lb="assets/erp-logs-remarks-1.cb3d348a.webp" src="assets/erp-logs-remarks-1.cb3d348a.webp" alt="Logs and Remarks thread with attributed, timestamped actions" width="1440" height="1037" loading="lazy"></div>
         </article>
@@ -967,16 +978,20 @@ footer .wrap{padding-top:var(--s8);padding-bottom:var(--s7);max-width:1180px}
         <article class="decision rv">
           <div class="dh"><h3>Deliver in vertical slices across module clusters.</h3></div>
           <div class="dg">
-            <div><h4>What we did</h4><p>Designed 19+ modules in parallel, sliced across module clusters, and handed them to four independent dev partners as they were ready.</p></div>
-            <div><h4>Why it worked</h4><p>No vendor ever idled waiting on design, backend work started early, and stakeholders saw progress continuously.</p></div>
+            <div class="todo"><h4>The obvious route</h4><p><span class="todo-tag">To add.</span> How would this normally be delivered: one module at a time, with design finished first? One line.</p></div>
+            <div><h4>What we did</h4><p>Designed 19+ modules in parallel, sliced across module clusters, and handed each to four independent dev partners as it was ready.</p></div>
+            <div class="todo"><h4>What it cost</h4><p><span class="todo-tag">To add.</span> What did parallel slices cost: rework, coordination, consistency? One line.</p></div>
+            <div><h4>What it changed</h4><p>No vendor idled waiting on design, backend work started early, and stakeholders saw progress continuously.</p></div>
           </div>
         </article>
 
         <article class="decision rv">
           <div class="dh"><h3>Scale by reuse, not redesign.</h3></div>
           <div class="dg">
+            <div class="todo"><h4>The obvious route</h4><p><span class="todo-tag">To add.</span> What was the alternative to reuse: a fresh design for each population? One line.</p></div>
             <div><h4>What we did</h4><p>Absorbed seven new student populations in Phase 2 (SPGS, ICE, HRDC, ULBS, DLI, CMUL, SFS), roughly <strong>150 net-new screens</strong>, through pattern reuse.</p></div>
-            <div><h4>Why it worked</h4><p>Complete portals shipped in about seven weeks each, and our intern independently shipped an entire portal. The full system story is in the <a href="#/unilag" style="color:var(--c-accl);font-weight:600">UNILAG DS case study</a>.</p></div>
+            <div class="todo"><h4>What it cost</h4><p><span class="todo-tag">To add.</span> Where did a population not fit the pattern, and what did that cost? One line.</p></div>
+            <div><h4>What it changed</h4><p>Complete portals shipped in about seven weeks each, and our intern shipped one independently. The full system story is in the <a href="#/unilag" style="color:var(--c-accl);font-weight:600">UNILAG DS case study</a>.</p></div>
           </div>
         </article>
 
@@ -987,13 +1002,13 @@ footer .wrap{padding-top:var(--s8);padding-bottom:var(--s7);max-width:1180px}
     <section class="band dark" id="up-lead">
       <div class="cs-in">
         <h2 class="h2">Five designers, four vendors, one bar.</h2>
-        <p class="lede">I led a team of five, four intermediate designers and one intern, designing 19+ modules in parallel against an aggressive deadline while four engineering companies consumed our work at the same time.</p>
+        <p class="lede">I led four intermediate designers and one intern, designing 19+ modules in parallel against an aggressive deadline while four engineering companies built from our work.</p>
         <ul class="lessons">
-          <li><p><strong>Daily standups, async by default.</strong> Written and spoken updates kept five workstreams visible without meetings swallowing design time.</p></li>
-          <li><p><strong>Weekly evaluations and peer review.</strong> Star ratings tracked each designer’s demonstrated strengths, so struggling surfaced early. By Phase 2, our intern independently shipped an entire portal.</p></li>
+          <li><p><strong>Daily standups, async by default.</strong> Written and spoken updates kept five workstreams visible without meetings eating design time.</p></li>
+          <li><p><strong>Weekly evaluations and peer review.</strong> Star ratings tracked each designer’s strengths, so struggling surfaced early. By Phase 2, our intern shipped an entire portal independently.</p></li>
           <li><p><strong>Vertical-slice delivery.</strong> Engineering never waited on design.</p></li>
           <li><p><strong>Stakeholder demos as a habit.</strong> Regular walkthroughs with staff, directors and the Registrar’s office turned would-be blockers into champions.</p></li>
-          <li><p><strong>Checklists before checkmarks.</strong> The least glamorous, most important job: a checklist exists first, and every item on it is checked at the end.</p></li>
+          <li><p><strong>Checklists before checkmarks.</strong> The checklist exists first, and every item on it is checked at the end.</p></li>
         </ul>
       </div>
     </section>
@@ -1002,16 +1017,24 @@ footer .wrap{padding-top:var(--s8);padding-bottom:var(--s7);max-width:1180px}
       <div class="cs-in">
         <h2 class="h2">What moved, and what I carry forward.</h2>
         <div class="stats rv">
-          <div><div class="v">3.85 → 7.5</div><div class="l">website satisfaction out of 10, from 1,000+ survey responses</div></div>
-          <div><div class="v">~85%</div><div class="l">of new-student onboarding completed online</div></div>
-          <div><div class="v">7</div><div class="l">new student populations absorbed in Phase 2 through reuse</div></div>
+          <div><div class="v">3.85 → 7.5</div><div class="l">website satisfaction out of 10</div></div>
+          <div><div class="v">~85%</div><div class="l">of new-student onboarding now online</div></div>
+          <div><div class="v">7</div><div class="l">new student populations absorbed in Phase 2</div></div>
           <div><div class="v">~7 wks</div><div class="l">per complete Phase 2 portal</div></div>
         </div>
+        <div class="slot todo" style="margin-top:24px;max-width:66ch"><span class="todo-tag">To add: one number for the ERP itself.</span><br>The page opens on approval chains measured in weeks, but never says how long one takes now. Give a before and after for one process (recruitment, clearance or grant disbursement). Without it, the outcomes prove the website and onboarding, not the ERP.</div>
         <ul class="lessons">
           <li><p><strong>Design the trust, then the interface.</strong> In institutions, inefficiency is usually a trust problem wearing a technology costume. Attribution, audit trails and clearance states did more for adoption than any visual decision.</p></li>
           <li><p><strong>Meet stakeholders at their fidelity.</strong> Hi-fi-first validation was wasteful by textbook standards and correct by every practical one.</p></li>
           <li><p><strong>Products earn the right to scale.</strong> The website’s win earned the ERP; the ERP’s foundations made Phase 2 fast.</p></li>
         </ul>
+      </div>
+    </section>
+
+    <section class="band todo" id="up-diff">
+      <div class="cs-in">
+        <h2 class="h2">What I’d do differently.</h2>
+        <p class="lede"><span class="todo-tag">To add, in about 60 words.</span> One call on this project you would make differently now, why, and what you do instead. Something only you can say: a slice that needed rework, a vendor handoff that slipped, research you wish had come earlier. Every decision above reads as a win; one honest miss makes the rest more believable.</p>
       </div>
     </section>
 
